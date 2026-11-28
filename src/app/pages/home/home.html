@@ -13,8 +13,13 @@
     </nav>
 
     <div class="header-actions">
-      <button class="profile-btn" routerLink="/profile">My Profile</button>
-      <button class="logout-btn" (click)="logout()">Logout</button>
+      <button type="button" class="profile-btn" routerLink="/profile">
+        My Profile
+      </button>
+
+      <button type="button" class="logout-btn" (click)="logout()">
+        Logout
+      </button>
     </div>
   </header>
 
@@ -81,7 +86,7 @@
       />
     </div>
 
-    <!-- CREATE CLUB BUTTON -->
+    <!-- CREATE CLUB -->
     <div class="create-club-action">
       <button
         type="button"
@@ -90,7 +95,7 @@
       </button>
     </div>
 
-    <!-- CREATE CLUB FORM -->
+    <!-- CREATE FORM -->
     <div class="club-form" *ngIf="showClubForm()">
 
       <h3>Create Your Club</h3>
@@ -139,17 +144,13 @@
 
     <!-- CATEGORIES -->
     <div class="categories">
-
       <button
         *ngFor="let category of categories"
         type="button"
         [class.active]="selectedCategory() === category"
         (click)="selectCategory(category)">
-
         {{ category }}
-
       </button>
-
     </div>
 
     <!-- LOADING -->
@@ -171,11 +172,9 @@
         </span>
 
         <h3>{{ club.name }}</h3>
-
         <p>{{ club.description }}</p>
 
-        <a href="#contact">Discover More →</a>
-
+        <a href="#about">Discover More →</a>
       </div>
 
     </div>
@@ -184,9 +183,7 @@
     <p
       class="no-clubs"
       *ngIf="!isLoading() && filteredClubs().length === 0">
-
       No clubs found. Try another search.
-
     </p>
 
   </section>
@@ -202,7 +199,9 @@
 
       <div>
         <h3>University Activities</h3>
-        <p>Discover upcoming workshops, meetings and events.</p>
+        <p>
+          Discover upcoming workshops, meetings and events.
+        </p>
       </div>
     </div>
 
@@ -210,11 +209,9 @@
 
   <!-- FOOTER -->
   <footer class="home-footer">
-
     <h2>Vibely.</h2>
     <p>Connect. Participate. Belong.</p>
     <p>© 2026 Vibely. All rights reserved.</p>
-
   </footer>
 
 </div>

@@ -469,5 +469,14 @@
     flex-direction: column;
     gap: 7px;
   }
+}
 
+html,
+body {
+  min-height: 100%;
+  font-family: Arial, sans-serif;
+html,
+body {
+  min-height: 100%;
+  font-family: Arial, sans-serif;}
 }
