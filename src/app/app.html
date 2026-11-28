@@ -1,0 +1,190 @@
+
+<!-- LOGIN AND REGISTER -->
+<div class="login-container" *ngIf="!isLoggedIn">
+
+  <div class="login-card">
+
+    <div class="logo">
+      <h1>Vibely</h1>
+      <p>Connect. Share. Feel the vibe.</p>
+    </div>
+
+    <!-- LOGIN -->
+    <div *ngIf="!isRegister">
+
+      <div class="welcome">
+        <h2>Welcome Back!</h2>
+        <p>Login to continue to your account</p>
+      </div>
+
+      <form #loginForm="ngForm" (ngSubmit)="login()">
+
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" name="email"
+            [(ngModel)]="email" placeholder="Enter your email"
+            required email>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password"
+            [(ngModel)]="password" placeholder="Enter your password"
+            required>
+        </div>
+
+        <button type="submit" class="login-btn"
+          [disabled]="loginForm.invalid || isLoading">
+          {{ isLoading ? 'Logging in...' : 'Login' }}
+        </button>
+
+      </form>
+
+      <div class="register-link">
+        <p>Don't have an account?
+          <button type="button" class="text-btn"
+            (click)="showRegister()">Sign Up</button>
+        </p>
+      </div>
+
+    </div>
+
+    <!-- REGISTER -->
+    <div *ngIf="isRegister">
+
+      <div class="welcome">
+        <h2>Create Account</h2>
+        <p>Join Vibely and connect with everyone!</p>
+      </div>
+
+      <form #registerForm="ngForm" (ngSubmit)="register()">
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username"
+            [(ngModel)]="username" placeholder="Enter your username"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email Address</label>
+          <input type="email" id="registerEmail" name="email"
+            [(ngModel)]="email" placeholder="Enter your email"
+            required email>
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" name="password"
+            [(ngModel)]="password" placeholder="Create a password"
+            required minlength="6">
+        </div>
+
+        <button type="submit" class="login-btn"
+          [disabled]="registerForm.invalid || isLoading">
+          {{ isLoading ? 'Creating account...' : 'Sign Up' }}
+        </button>
+
+      </form>
+
+      <div class="register-link">
+        <p>Already have an account?
+          <button type="button" class="text-btn"
+            (click)="showLogin()">Login</button>
+        </p>
+      </div>
+
+    </div>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <p class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+  </div>
+</div>
+
+
+<!-- HOME FEED -->
+<div class="home-container" *ngIf="isLoggedIn">
+
+  <header class="home-header">
+
+    <h1>Vibely</h1>
+
+    <button type="button" (click)="logout()">
+      Logout
+    </button>
+
+  </header>
+
+  <main class="feed-container">
+
+    <h2>Welcome to Vibely!</h2>
+    <p>Share your moments and feel the vibe.</p>
+
+    <!-- CREATE POST -->
+    <div class="create-post-card">
+
+      <h3>What's on your mind?</h3>
+
+      <form (ngSubmit)="createPost()">
+
+        <textarea
+          name="newPost"
+          [(ngModel)]="newPost"
+          placeholder="Share something with everyone..."
+          rows="4"
+          required>
+        </textarea>
+
+        <button type="submit"
+          [disabled]="!newPost.trim()">
+          Share Post
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- POSTS -->
+    <div class="posts-section">
+
+      <h3>Recent Posts</h3>
+
+      <p *ngIf="postLoading">Loading posts...</p>
+
+      <div class="post-card" *ngFor="let post of posts">
+
+        <div class="post-header">
+          <strong>{{ post.User?.username || 'User' }}</strong>
+          <small>{{ post.created_at | date:'medium' }}</small>
+        </div>
+
+        <p class="post-content">{{ post.content }}</p>
+
+        <button
+          type="button"
+          *ngIf="post.userId === +getCurrentUserId()"
+          (click)="deletePost(post.id)">
+          Delete
+        </button>
+
+      </div>
+
+      <p *ngIf="!postLoading && posts.length === 0">
+        No posts yet. Be the first to share something!
+      </p>
+
+    </div>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+  </main>
+
+</div>

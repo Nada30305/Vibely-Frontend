@@ -1,0 +1,144 @@
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      Vibely<span>.</span>
+      <small>ADMIN PANEL</small>
+    </div>
+
+    <div class="menu-title">MENU</div>
+
+    <nav>
+      <button
+        *ngFor="let item of menuItems"
+        [class.active]="activePage() === item.page"
+        (click)="changePage(item.page)">
+
+        <span>{{ item.icon }}</span>
+        {{ item.name }}
+
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button (click)="logout()" class="logout-btn">
+        🚪 Logout
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+        <h2>Dashboard</h2>
+        <p>Welcome back, {{ username() }} 👋</p>
+      </div>
+
+      <div class="admin-profile">
+        <div class="avatar">
+          {{ username().charAt(0).toUpperCase() }}
+        </div>
+
+        <div>
+          <strong>{{ username() }}</strong>
+          <small>Administrator</small>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+    <section *ngIf="activePage() === 'dashboard'">
+
+      <div class="welcome-card">
+        <div>
+          <h1>Welcome to Vibely Admin! ✨</h1>
+          <p>Manage your university community from one place.</p>
+        </div>
+
+        
+      </div>
+
+      <h3 class="section-title">Overview</h3>
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <div class="stat-card" *ngFor="let stat of stats()">
+
+          <div class="stat-icon" [ngClass]="stat.color">
+            {{ stat.icon }}
+          </div>
+
+          <div>
+            <p>{{ stat.title }}</p>
+            <h2>{{ stat.value }}</h2>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- BOTTOM GRID -->
+      <div class="bottom-grid">
+
+        <div class="content-card">
+
+          <h3>Quick Actions</h3>
+
+          <button (click)="changePage('users')">
+            👥 Manage Users
+          </button>
+
+          <button (click)="changePage('clubs')">
+            🏛️ Manage Clubs
+          </button>
+
+          <button (click)="changePage('events')">
+            📅 Manage Events
+          </button>
+
+        </div>
+
+        <div class="content-card">
+
+          <h3>Platform Information</h3>
+
+          <p>Platform: <strong>Vibely</strong></p>
+          <p>Role: <strong>Administrator</strong></p>
+          <p>Status: <strong class="online">Online</strong></p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- OTHER PAGES -->
+    <section
+      *ngIf="activePage() !== 'dashboard'"
+      class="content-card">
+
+      <h2>{{ activePage() | titlecase }} Management</h2>
+
+      <p>
+        This section will allow you to manage
+        {{ activePage() }}.
+      </p>
+
+      <p class="coming-soon">
+        Management features coming soon ✨
+      </p>
+
+    </section>
+
+  </main>
+
+</div>

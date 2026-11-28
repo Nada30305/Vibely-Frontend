@@ -1,0 +1,30 @@
+<div class="profile-container">
+
+  <div class="profile-card">
+
+    <div class="profile-avatar">
+      <span>👤</span>
+    </div>
+
+    <h1>My Profile</h1>
+    <p class="subtitle">Manage your Vibely account</p>
+
+    <div class="profile-info">
+      <label>Username</label>
+      <p>{{ username }}</p>
+    </div>
+
+    <div class="profile-info">
+      <label>Email</label>
+      <p>{{ email }}</p>
+    </div>
+
+    <button (click)="editProfile()">Edit Profile</button>
+
+    <button class="back-btn" (click)="goHome()">
+      Back to Home
+    </button>
+
+  </div>
+
+</div>

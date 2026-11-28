@@ -1,0 +1,220 @@
+
+<div class="home-container">
+
+  <!-- NAVBAR -->
+  <header class="home-header">
+    <h1>Vibely<span>.</span></h1>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#events">Events</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="profile-btn" routerLink="/profile">My Profile</button>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-label">WELCOME TO VIBELY</span>
+
+      <h2>
+        Discover Your Passion.
+        <span>Join Your Community.</span>
+      </h2>
+
+      <p>
+        Explore university clubs, meet new people,
+        participate in exciting events and make
+        your university life unforgettable.
+      </p>
+
+      <a href="#clubs" class="primary-btn">Explore Clubs →</a>
+    </div>
+
+    <div class="hero-image">
+      <div class="hero-card">
+        <span>🎓</span>
+        <h3>Your Campus</h3>
+        <p>Your Community. Your Experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <h2>What is Vibely?</h2>
+    <p>
+      Vibely is a platform that connects university
+      students with clubs, activities and events.
+      Discover your interests and become part of
+      something amazing.
+    </p>
+  </section>
+
+  <!-- CLUBS -->
+  <section class="clubs-section" id="clubs">
+
+    <div class="section-heading">
+      <div>
+        <span>DISCOVER</span>
+        <h2>Explore University Clubs</h2>
+      </div>
+
+      <p>Find the community that matches your passion.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="clubs-search">
+      <span>🔍</span>
+
+      <input
+        type="text"
+        [ngModel]="searchText()"
+        (ngModelChange)="onSearchChange($event)"
+        placeholder="Search for a club..."
+      />
+    </div>
+
+    <!-- CREATE CLUB BUTTON -->
+    <div class="create-club-action">
+      <button
+        type="button"
+        (click)="showClubForm.set(!showClubForm())">
+        + Create a Club
+      </button>
+    </div>
+
+    <!-- CREATE CLUB FORM -->
+    <div class="club-form" *ngIf="showClubForm()">
+
+      <h3>Create Your Club</h3>
+
+      <input
+        type="text"
+        [(ngModel)]="newClub.name"
+        placeholder="Club name"
+      />
+
+      <textarea
+        [(ngModel)]="newClub.description"
+        placeholder="Club description">
+      </textarea>
+
+      <select [(ngModel)]="newClub.category">
+        <option value="" disabled>Select category</option>
+
+        <option
+          *ngFor="let category of categories.slice(1)"
+          [value]="category">
+          {{ category }}
+        </option>
+      </select>
+
+      <input
+        type="text"
+        [(ngModel)]="newClub.icon"
+        placeholder="Club icon (emoji)"
+      />
+
+      <button
+        type="button"
+        (click)="createClub()"
+        [disabled]="!newClub.name.trim() || !newClub.description.trim() || !newClub.category.trim()">
+        Save Club
+      </button>
+
+      <button
+        type="button"
+        (click)="showClubForm.set(false)">
+        Cancel
+      </button>
+
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories">
+
+      <button
+        *ngFor="let category of categories"
+        type="button"
+        [class.active]="selectedCategory() === category"
+        (click)="selectCategory(category)">
+
+        {{ category }}
+
+      </button>
+
+    </div>
+
+    <!-- LOADING -->
+    <p *ngIf="isLoading()">Loading clubs...</p>
+
+    <!-- CLUBS GRID -->
+    <div class="clubs-grid" *ngIf="!isLoading()">
+
+      <div
+        class="club-card"
+        *ngFor="let club of filteredClubs()">
+
+        <div class="club-icon">
+          {{ club.icon || '🎓' }}
+        </div>
+
+        <span class="club-category">
+          {{ club.category }}
+        </span>
+
+        <h3>{{ club.name }}</h3>
+
+        <p>{{ club.description }}</p>
+
+        <a href="#contact">Discover More →</a>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY MESSAGE -->
+    <p
+      class="no-clubs"
+      *ngIf="!isLoading() && filteredClubs().length === 0">
+
+      No clubs found. Try another search.
+
+    </p>
+
+  </section>
+
+  <!-- EVENTS -->
+  <section class="events-section" id="events">
+
+    <span>DON'T MISS OUT</span>
+    <h2>Upcoming Events</h2>
+
+    <div class="event-card">
+      <div class="event-icon">📅</div>
+
+      <div>
+        <h3>University Activities</h3>
+        <p>Discover upcoming workshops, meetings and events.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="home-footer">
+
+    <h2>Vibely.</h2>
+    <p>Connect. Participate. Belong.</p>
+    <p>© 2026 Vibely. All rights reserved.</p>
+
+  </footer>
+
+</div>
